@@ -2,6 +2,8 @@
 
 def hitung_bmi():
     try:
+        nama = input("Masukkan nama Anda: ")
+        usia = input("Masukkan usia anda: ")
         # Input berat dalam kg
         berat = float(input("Masukkan berat badan Anda (kg): "))
 
@@ -28,10 +30,45 @@ def hitung_bmi():
             kategori = "Obesitas"
 
         print(f"Kategori: {kategori}")
+        
+        return {
+            'nama': nama,
+            'usia': usia,
+            'berat': berat,
+            'tinggi': tinggi_cm,
+            'bmi': bmi,
+            'kategori': kategori
+        }
 
     except ValueError:
         print("Input tidak valid. Harap masukkan angka.")
+        return hitung_bmi()
+
+
+def main():
+    daftar_bmi = []
+    
+    while True:
+        data = hitung_bmi()
+        daftar_bmi.append(data)
+        
+        lagi = input("\nTambah data orang lain? (ya/tidak): ").lower()
+        if lagi != 'ya':
+            break
+    
+    # Tampilkan rekap data
+    print("\n" + "="*60)
+    print("REKAP DATA BMI")
+    print("="*60)
+    for i, data in enumerate(daftar_bmi, 1):
+        print(f"\n{i}. Nama: {data['nama']}")
+        print(f"   Usia: {data['usia']}")
+        print(f"   Berat: {data['berat']} kg")
+        print(f"   Tinggi: {data['tinggi']} cm")
+        print(f"   BMI: {data['bmi']:.2f}")
+        print(f"   Kategori: {data['kategori']}")
+
 
 # Jalankan program
 if __name__ == "__main__":
-    hitung_bmi()
+    main()
